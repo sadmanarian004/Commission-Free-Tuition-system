@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Tutor Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav>
+  <h2>CFT</h2>
+  <div>
+    <a href="index.html">Home</a>
+    <a href="#" onclick="logout()">Logout</a>
+  </div>
+</nav>
+
+<div class="container">
+
+  <h1 class="dashboard-title">📚 Tutor Dashboard</h1>
+
+  <!-- TAB BUTTONS -->
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="showTab('requirements')">📋 Guardian Requirements</button>
+    <button class="tab-btn" onclick="showTab('profile')">👤 My Profile</button>
+  </div>
+
+  <!-- GUARDIAN REQUIREMENTS TAB -->
+  <div id="tab-requirements" class="tab-content">
+    <div class="card">
+      <h2>Browse Tuition Requirements</h2>
+      <div class="search-row">
+        <input id="req-search-subject" placeholder="Filter by subject..." oninput="searchRequirements()">
+        <input id="req-search-location" placeholder="Filter by location..." oninput="searchRequirements()">
+      </div>
+      <div id="requirement-results"><p class="hint">Loading requirements...</p></div>
+    </div>
+  </div>
+
+  <!-- MY PROFILE TAB -->
+  <div id="tab-profile" class="tab-content hidden">
+    <div class="card">
+      <h2>My Tutor Profile</h2>
+      <input id="tutor-name" placeholder="Your full name">
+      <input id="tutor-subject" placeholder="Subjects you teach (e.g. Math, Physics)">
+      <input id="tutor-location" placeholder="Your location">
+      <input id="tutor-experience" placeholder="Experience (e.g. 3 years)">
+      <input id="tutor-salary" placeholder="Expected salary (e.g. 4000 BDT/month)">
+      <input id="tutor-number" placeholder="Enter your contact number">
+      <input id="tutor-education" placeholder="Your education (e.g. BSc in Physics, BUET)">
+      <textarea id="tutor-bio" placeholder="Write something about yourself..." rows="3"></textarea>
+      <button onclick="saveProfile()">Save Profile</button>
+      <p id="profile-status" class="hint"></p>
+    </div>
+  </div>
+
+</div>
+
+<script type="module" src="js/tutor.js"></script>
+</body>
+</html>

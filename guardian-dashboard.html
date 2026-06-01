@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Guardian Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav>
+  <h2>CFT</h2>
+  <div>
+    <a href="index.html">Home</a>
+    <a href="#" onclick="logout()">Logout</a>
+  </div>
+</nav>
+
+<div class="container">
+
+  <h1 class="dashboard-title">👨‍👧 Guardian Dashboard</h1>
+
+  <!-- TAB BUTTONS -->
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="showTab('search')">🔍 Search Tutors</button>
+    <button class="tab-btn" onclick="showTab('post')">📋 Post Requirement</button>
+  </div>
+
+  <!-- SEARCH TUTORS TAB -->
+  <div id="tab-search" class="tab-content">
+    <div class="card">
+      <h2>Find a Tutor</h2>
+      <div class="search-row">
+        <input id="search-subject" placeholder="Subject (Math, English...)" oninput="searchTutors()">
+        <input id="search-location" placeholder="Location" oninput="searchTutors()">
+      </div>
+      <div id="tutor-results"><p class="hint">Start typing to search tutors...</p></div>
+    </div>
+  </div>
+
+  <!-- POST REQUIREMENT TAB -->
+  <div id="tab-post" class="tab-content hidden">
+    <div class="card">
+      <h2>Post a Tuition Requirement</h2>
+      <input id="req-subject" placeholder="Subject needed (e.g. Math)">
+      <input id="req-location" placeholder="Your location">
+      <input id="req-class" placeholder="Class level (e.g. Class 8)">
+      <input id="req-salary" placeholder="Budget / Salary (e.g. 3000 BDT/month)">
+      <textarea id="req-details" placeholder="Any extra details..." rows="3"></textarea>
+      <button onclick="postRequirement()">Post Requirement</button>
+    </div>
+  </div>
+
+</div>
+
+<script type="module" src="js/guardian.js"></script>
+</body>
+</html>
